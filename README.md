@@ -45,20 +45,20 @@ sudo apt install ffmpeg
 ffmpeg -f v4l2 -i /dev/video0 \
     -c:v libx264 -preset ultrafast -tune zerolatency \
     -f hls -hls_time 2 -hls_list_size 5 -hls_flags delete_segments \
-    /www/wwwroot/kenalipaslon.online/cam/stream/live.m3u8
+    /var/www/html/cam/stream/live.m3u8
 ```
 
 ### 3. Setup auto capture (cron job)
 
 ```bash
-chmod +x /www/wwwroot/kenalipaslon.online/cam/capture.sh
+chmod +x /var/www/html/cam/capture.sh
 crontab -e
 ```
 
 Tambahkan baris berikut:
 
 ```
-0 7-23 * * * /www/wwwroot/kenalipaslon.online/cam/capture.sh
+0 7-23 * * * /var/www/html/cam/capture.sh
 ```
 
 > Capture akan berjalan setiap jam tepat dari jam 07:00 hingga 23:00.
@@ -71,7 +71,7 @@ Contoh konfigurasi Nginx:
 
 ```nginx
 location /cam/ {
-    root /www/wwwroot/kenalipaslon.online;
+    root /var/www/html;
     types {
         application/vnd.apple.mpegurl m3u8;
         video/mp2t ts;
