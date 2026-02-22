@@ -1,0 +1,10 @@
+# HLS stream segments (dihasilkan otomatis)
+stream/*.ts
+stream/*.m3u8
+
+# Hasil capture (tidak perlu di-commit)
+capture/*.jpg
+capture/*.log
+
+# Claude memory
+.claude/
